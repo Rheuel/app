@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Document</title>
+    <script src="ServidorESP.js"></script>
+
+   <script>
+    async function enviarAlerta() {
+      try {
+        const resp = await fetch("/alerta");
+        const txt = await resp.text();
+        alert(txt);
+      } catch (err) {
+        alert("Erro ao enviar alerta ao ESP32.");
+        console.error(err);
+      }
+    }
+
+    function abrirGPS() {
+      window.location.href = "/gps";
+    }
+  </script>
+</head>
+
+<body>
+    <main>
+        
+        <section className="tudo">
+
+          <div class="parte-1">
+            <div class="parte-1a">
+
+            <h1>GPS</h1>
+
+            <div class="bts">
+            <div class="parte-1b">
+              
+            </div>
+            
+            <div class="parte-2b">
+              <button onclick="abrirGPS()" className="bt-home"><img src="./gps.png" alt="">GPS</button>
+            </div>
+            </div>
+            
+            
+
+            </div>
+
+             
+            <div class="kids">
+        <div class="kid-left">
+              
+        </div>
+        <div class="kid-right">
+          <img src="kid-right.png" alt="imagem do projeto"/>
+        </div>
+      </div>
+            
+            </div>
+        </section>    
+    </main>
+</body>
+</html>
